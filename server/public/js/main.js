@@ -372,6 +372,9 @@
         statusEl.setAttribute('data-state', 'success');
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'generate_lead', { transaction_id: String(data.id) });
+          if (window.GOOGLE_ADS_SEND_TO) {
+            window.gtag('event', 'conversion', { send_to: window.GOOGLE_ADS_SEND_TO });
+          }
         }
       } else {
         statusEl.textContent = data.error || 'Something went wrong. Please call us instead.';

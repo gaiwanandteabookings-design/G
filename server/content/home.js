@@ -386,7 +386,7 @@ const bodyHtml = `
           </div>
           <div class="form-field">
             <label for="zip">ZIP*</label>
-            <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" pattern="\d{5}(-\d{4})?" placeholder="33101" required />
+            <input type="text" id="zip" name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="10" pattern="\\d{5}(-\\d{4})?" placeholder="33101" required />
           </div>
         </div>
 
