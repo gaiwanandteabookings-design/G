@@ -248,6 +248,9 @@
         if (last) last.textContent = `Thanks, ${answers.name}! Your request (#${data.id}) was received — our dispatch team will call you shortly at ${answers.phone}.`;
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'generate_lead', { transaction_id: String(data.id), source: 'chat_widget' });
+          if (window.GOOGLE_ADS_SEND_TO) {
+            window.gtag('event', 'conversion', { send_to: window.GOOGLE_ADS_SEND_TO });
+          }
         }
       } else if (last) {
         last.textContent = data.error || `Something went wrong — please call us directly instead.`;

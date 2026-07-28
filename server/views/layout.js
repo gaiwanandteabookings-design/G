@@ -6,18 +6,25 @@ const PHONE_DISPLAY = '(786) 919-7675';
 const PHONE_TEL = '+17869197675';
 const EMAIL = 'profix305@gmail.com';
 const GA_MEASUREMENT_ID = process.env.GA_MEASUREMENT_ID || '';
+const GOOGLE_ADS_CONVERSION_ID = process.env.GOOGLE_ADS_CONVERSION_ID || '';
+const GOOGLE_ADS_CONVERSION_LABEL = process.env.GOOGLE_ADS_CONVERSION_LABEL || '';
 const { equipmentCategories } = require('../content/equipment');
 const { pricing } = require('../content/pricing');
 
 function analytics() {
-  if (!GA_MEASUREMENT_ID) return '';
+  if (!GA_MEASUREMENT_ID && !GOOGLE_ADS_CONVERSION_ID) return '';
+  // gtag.js only needs to load once — bootstrap with whichever ID is set, then
+  // config() both products on the same loaded script if both are present.
+  const bootstrapId = GA_MEASUREMENT_ID || GOOGLE_ADS_CONVERSION_ID;
   return `
-<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=${bootstrapId}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', '${GA_MEASUREMENT_ID}');
+  ${GA_MEASUREMENT_ID ? `gtag('config', '${GA_MEASUREMENT_ID}');` : ''}
+  ${GOOGLE_ADS_CONVERSION_ID ? `gtag('config', '${GOOGLE_ADS_CONVERSION_ID}');` : ''}
+  ${GOOGLE_ADS_CONVERSION_ID && GOOGLE_ADS_CONVERSION_LABEL ? `window.GOOGLE_ADS_SEND_TO = '${GOOGLE_ADS_CONVERSION_ID}/${GOOGLE_ADS_CONVERSION_LABEL}';` : ''}
 </script>`;
 }
 
