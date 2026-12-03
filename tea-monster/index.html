@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Заварыш — чайный монстрик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Neucha&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, озорной, как сказка в чайной лавке.
+   IDEA: фарфоровая гайвань, которая ожила, — витрина чайного магазина с одним экспонатом.
+   PICTURE: живая 3D-модель монстрика на половину экрана, крутится пальцем.
+   COLOUR and TYPE: настоянный чай (янтарь) как поле, белый фарфор с кобальтом, листовой зелёный акцент; Neucha + Nunito.
+   LAYOUT: название, сцена с моделью и кнопками, ниже — характер и «паспорт» в две колонки. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#eaa443,#24130a);--bg2:light-dark(#d9862a,#3a1f0e);
+ --ink:light-dark(#2a1407,#f7e4c6);--soft:light-dark(#5a3214,#d7b48a);
+ --card:light-dark(#fff6e6,#33190b);--cob:light-dark(#1d4ca3,#8fb0ff);--leaf:#4f8a35}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Neucha,cursive;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+.lead{font-size:17px;max-width:62ch;color:var(--soft);margin:8px 0 0}
+.stage{position:relative;margin-top:18px;height:clamp(380px,62vh,640px);border-radius:28px;
+ background:radial-gradient(120% 90% at 50% 30%,var(--bg) 0%,var(--bg2) 100%);overflow:hidden;touch-action:none}
+.stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.stage>canvas:active{cursor:grabbing}
+.hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--soft);pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-family:Neucha,cursive;font-size:24px;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+button{font:700 15px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);
+ background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--ink);color:var(--card)}
+button:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.skins{display:flex;gap:8px;margin-left:auto;align-items:center;font-size:14px;color:var(--soft)}
+.sw{width:44px;padding:0;border-width:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.card{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,32px)}
+.card p{margin:0 0 12px}
+ul{margin:0;padding-left:20px}li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);vertical-align:top}
+td:first-child{color:var(--soft);width:44%;padding-right:12px}
+tr:last-child td{border-bottom:0}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.skins{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+ <h1>Заварыш</h1>
+ <p class="lead">Чайный монстрик, который живёт в гайвани. Крышка — его голова, щель под ней — рот, чаинки — руки и хохолок. Покрути его пальцем.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+ <div class="stage" id="stage">
+  <div class="load" id="load">Завариваем модель…</div>
+  <div class="hint">Тяни — вращать · щипок или колесо — приблизить · тап по Заварышу — погладить</div>
+ </div>
+ <div class="bar">
+  <button id="pour">Налить чаю</button>
+  <button id="pet">Погладить</button>
+  <button id="spin" aria-pressed="true">Вращение</button>
+  <button id="reset">Вид спереди</button>
+  <div class="skins">Фарфор:
+   <button class="sw" data-s="0" aria-label="Белый с кобальтом" style="background:#f7f5ef"></button>
+   <button class="sw" data-s="1" aria-label="Селадон" style="background:#a9c9a4"></button>
+   <button class="sw" data-s="2" aria-label="Исинская глина" style="background:#8a4a2c"></button>
+  </div>
+ </div>
+</div></main>
+
+<section class="band" style="padding-top:8px"><div class="wrap grid">
+ <div class="card">
+  <h2>Кто он такой</h2>
+  <p>Заварыш заводится в старых гайванях, где чай заваривали сотни раз. Пока вода холодная — спит и притворяется посудой. Стоит налить кипяток — крышка приподнимается, из щели выглядывают янтарные глаза, а изо рта идёт пар.</p>
+  <ul>
+   <li><b>Характер:</b> ворчливый, но добрый. Клацает крышкой, если чай перестоял.</li>
+   <li><b>Ест:</b> сухие чайные листья и крошки печенья с блюдца.</li>
+   <li><b>Умеет:</b> сам заваривать чай — пар у него всегда ровно 95 °C.</li>
+   <li><b>Слабость:</b> если его погладить, жмурится и мурлычет, как закипающий чайник.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h2>Паспорт</h2>
+  <table>
+   <tr><td>Вид</td><td>Гайваньный хранитель</td></tr>
+   <tr><td>Рост</td><td>около 9 см с хохолком</td></tr>
+   <tr><td>Вес</td><td>180 г (с чаем — 330 г)</td></tr>
+   <tr><td>Температура</td><td>85–95 °C</td></tr>
+   <tr><td>Любимый чай</td><td>Пуэр и тегуаньинь</td></tr>
+   <tr><td>Боится</td><td>Чайных пакетиков и холодной воды</td></tr>
+   <tr><td>Звук</td><td>«Клац-клац» крышкой</td></tr>
+  </table>
+  <p class="note">Всё про характер — выдумка для персонажа.</p>
+ </div>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const stage=document.getElementById('stage');
+if(!window.THREE){document.getElementById('load').textContent='Не удалось загрузить 3D. Обнови страницу.'}
+else{
+const T=THREE;
+const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+renderer.outputEncoding=T.sRGBEncoding;
+stage.prepend(renderer.domElement);
+document.getElementById('load').remove();
+
+const scene=new T.Scene();
+const cam=new T.PerspectiveCamera(35,1,0.1,100);
+const controls=new T.OrbitControls(cam,renderer.domElement);
+controls.enableDamping=true;controls.target.set(0,1.05,0);
+controls.minDistance=4;controls.maxDistance=12;controls.maxPolarAngle=Math.PI*0.52;
+controls.autoRotate=true;controls.autoRotateSpeed=1.4;
+function front(){cam.position.set(0,2.2,7.2);controls.target.set(0,1.05,0);controls.update()}
+front();
+
+scene.add(new T.HemisphereLight(0xfff3dd,0x6a3a14,0.75));
+const sun=new T.DirectionalLight(0xffffff,1.0);sun.position.set(3,6,4);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3});scene.add(sun);
+const rim=new T.DirectionalLight(0xffc37a,0.5);rim.position.set(-4,3,-4);scene.add(rim);
+const floor=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:0.28}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+
+/* роспись фарфора */
+const SK=[{base:'#f7f5ef',ink:'#1d4ca3'},{base:'#b5d1b0',ink:'#4d7a56'},{base:'#8a4a2c',ink:'#d39a62'}];
+function paint(s,lid){
+ const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');
+ g.fillStyle=s.base;g.fillRect(0,0,1024,512);g.strokeStyle=s.ink;g.fillStyle=s.ink;g.lineCap='round';
+ if(lid){g.lineWidth=14;g.beginPath();g.moveTo(0,40);g.lineTo(1024,40);g.stroke();
+  for(let i=0;i<8;i++){const x=64+i*128;g.lineWidth=6;g.beginPath();g.arc(x,150,26,0,Math.PI*2);g.stroke();g.beginPath();g.arc(x,150,9,0,Math.PI*2);g.fill()}
+ }else{
+  g.lineWidth=16;[[30],[70]].forEach(([y])=>{g.beginPath();g.moveTo(0,y);g.lineTo(1024,y);g.stroke()});
+  g.lineWidth=7;for(let i=0;i<6;i++){const x=85+i*171,y=230+(i%2)*60;
+   for(let k=0;k<3;k++){g.beginPath();g.arc(x+k*34-34,y,22+k%2*8,Math.PI,0);g.stroke()}
+   g.beginPath();g.moveTo(x-80,y+12);g.quadraticCurveTo(x,y+40,x+80,y+12);g.stroke()}
+  g.lineWidth=12;g.beginPath();g.moveTo(0,470);g.lineTo(1024,470);g.stroke();
+ }
+ const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t;
+}
+const V=(a)=>a.map(([x,y])=>new T.Vector2(x,y));
+const porc=new T.MeshStandardMaterial({roughness:0.28,metalness:0});
+const porcLid=new T.MeshStandardMaterial({roughness:0.28,metalness:0});
+const plain=new T.MeshStandardMaterial({color:0xf7f5ef,roughness:0.3});
+const white=new T.MeshStandardMaterial({color:0xffffff,roughness:0.2});
+const black=new T.MeshStandardMaterial({color:0x1a0d05,roughness:0.15});
+const amber=new T.MeshStandardMaterial({color:0xd98a1c,roughness:0.3,emissive:0x5a2a00,emissiveIntensity:0.6});
+const tea=new T.MeshStandardMaterial({color:0xb4560e,roughness:0.1,emissive:0x8a3a00,emissiveIntensity:0.7});
+const leafM=new T.MeshStandardMaterial({color:0x4f8a35,roughness:0.55,side:T.DoubleSide});
+const pink=new T.MeshStandardMaterial({color:0xff8a8a,roughness:0.6,transparent:true,opacity:0.75});
+const sh=(m)=>{m.castShadow=true;m.receiveShadow=true;return m};
+
+const mon=new T.Group();mon.name='Zavarysh';scene.add(mon);
+// блюдце
+const saucer=sh(new T.Mesh(new T.LatheGeometry(V([[0,0.02],[0.9,0.02],[1.05,0],[1.25,0.06],[1.5,0.17],[1.56,0.2],[1.5,0.21],[1.22,0.12],[0,0.11]]),64),plain));
+mon.add(saucer);
+// тело-чашка
+const body=new T.Group();body.position.y=0.11;mon.add(body);
+const outer=sh(new T.Mesh(new T.LatheGeometry(V([[0.001,0],[0.42,0],[0.46,0.1],[0.52,0.16],[0.76,0.38],[0.95,0.72],[1.05,1.02],[1.13,1.16]]),64),porc));
+body.add(outer);
+body.add(new T.Mesh(new T.LatheGeometry(V([[1.13,1.16],[1.09,1.17],[1.0,0.95],[0.88,0.68],[0.66,0.4],[0.001,0.28]]),64),plain));
+const teaTop=new T.Mesh(new T.CircleGeometry(0.97,48),tea);teaTop.rotation.x=-Math.PI/2;teaTop.position.y=0.9;body.add(teaTop);
+// лапки
+[-0.42,0.42].forEach(x=>{const f=sh(new T.Mesh(new T.SphereGeometry(0.2,24,16),plain));f.scale.set(1,0.55,1.35);f.position.set(x,0.06,0.68);body.add(f)});
+// клыки снизу на краю чашки
+[-0.62,0.62].forEach(x=>{const t=sh(new T.Mesh(new T.ConeGeometry(0.07,0.2,12),white));t.position.set(x,1.24,Math.sqrt(1.2-x*x)*0.86);body.add(t)});
+// листики-руки
+function leafGeo(len,w){const s=new T.Shape();s.moveTo(0,0);s.bezierCurveTo(w,len*0.25,w*0.9,len*0.75,0,len);s.bezierCurveTo(-w*0.9,len*0.75,-w,len*0.25,0,0);
+ return new T.ExtrudeGeometry(s,{depth:0.025,bevelEnabled:true,bevelThickness:0.015,bevelSize:0.015,bevelSegments:2,curveSegments:16})}
+const vein=new T.MeshStandardMaterial({color:0x2f5e1e});
+function leaf(len,w){const g=new T.Group();const m=sh(new T.Mesh(leafGeo(len,w),leafM));g.add(m);
+ const v=new T.Mesh(new T.CylinderGeometry(0.012,0.012,len*0.85,6),vein);v.position.set(0,len*0.45,0.045);g.add(v);return g}
+const arms=[-1,1].map(s=>{const pivot=new T.Group();pivot.position.set(s*0.98,0.72,0.1);
+ const l=leaf(0.75,0.28);l.rotation.z=-s*1.15;l.rotation.y=s*0.3;pivot.add(l);body.add(pivot);return pivot});
+// голова-крышка
+const head=new T.Group();head.position.y=1.42;head.rotation.x=-0.16;body.add(head);
+const lid=sh(new T.Mesh(new T.LatheGeometry(V([[0.001,-0.12],[0.9,-0.12],[0.92,-0.02],[1.16,-0.01],[1.18,0.05],[1.05,0.2],[0.78,0.38],[0.45,0.48],[0.24,0.5],[0.21,0.55],[0.27,0.6],[0.3,0.68],[0.24,0.74],[0.001,0.75]]),64),porcLid));
+head.add(lid);
+// зубки под крышкой
+[-0.5,-0.18,0.18,0.5].forEach(x=>{const t=sh(new T.Mesh(new T.ConeGeometry(0.075,0.18,12),white));t.rotation.x=Math.PI;t.position.set(x,-0.17,Math.sqrt(0.92-x*x)*0.98);head.add(t)});
+// язык-чаинка
+const tongue=leaf(0.55,0.2);tongue.rotation.set(Math.PI*0.86,0,0.12);tongue.position.set(0.12,-0.12,0.98);head.add(tongue);
+// глаза
+const eyes=[-0.38,0.38].map(x=>{const e=new T.Group();e.position.set(x,0.27,0.83);e.rotation.set(-0.45,x*0.5,0);
+ const ball=sh(new T.Mesh(new T.SphereGeometry(0.2,32,24),white));e.add(ball);
+ const iris=new T.Mesh(new T.SphereGeometry(0.13,32,16),amber);iris.scale.z=0.45;iris.position.z=0.15;e.add(iris);
+ const pupil=new T.Mesh(new T.SphereGeometry(0.07,24,16),black);pupil.scale.z=0.4;pupil.position.z=0.205;e.add(pupil);
+ const hl=new T.Mesh(new T.SphereGeometry(0.03,12,8),white);hl.position.set(0.05,0.05,0.23);e.add(hl);
+ head.add(e);return e});
+[-0.66,0.66].forEach(x=>{const c=new T.Mesh(new T.SphereGeometry(0.1,20,12),pink);c.scale.set(1.3,0.55,0.4);c.position.set(x,0.1,0.85);c.rotation.y=x*0.6;head.add(c)});
+// хохолок из чаинок
+const tuft=new T.Group();tuft.position.y=0.72;head.add(tuft);
+[[-0.45,0.25],[0,0.0],[0.45,-0.2]].forEach(([rz,ry],i)=>{const l=leaf(i===1?0.6:0.48,0.17);l.rotation.set(-0.15,ry,rz);tuft.add(l)});
+
+/* пар */
+function puffTex(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
+ const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)}
+const pt=puffTex();const steam=[];
+for(let i=0;i<22;i++){const s=new T.Sprite(new T.SpriteMaterial({map:pt,transparent:true,depthWrite:false,opacity:0}));s.userData={t:Math.random(),x:(Math.random()-.5)*1.4,sp:0.18+Math.random()*0.15};scene.add(s);steam.push(s)}
+
+function skin(i){const s=SK[i];porc.map&&porc.map.dispose();porcLid.map&&porcLid.map.dispose();
+ porc.map=paint(s,false);porcLid.map=paint(s,true);porc.needsUpdate=porcLid.needsUpdate=true;
+ plain.color.set(s.base);document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===i)))}
+skin(0);
+
+/* размеры */
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+ cam.fov=w<520?48:35;cam.updateProjectionMatrix()});ro.observe(stage);
+
+/* действия */
+let pour=0,pet=0,blink=0,nextBlink=2;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)controls.autoRotate=false,document.getElementById('spin').setAttribute('aria-pressed','false');
+document.getElementById('pour').onclick=()=>{pour=1};
+document.getElementById('pet').onclick=()=>{pet=1};
+document.getElementById('reset').onclick=front;
+document.getElementById('spin').onclick=e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.setAttribute('aria-pressed',String(controls.autoRotate))};
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>skin(+b.dataset.s));
+const ray=new T.Raycaster(),pv=new T.Vector2();let down=null;
+renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ const r=renderer.domElement.getBoundingClientRect();pv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ ray.setFromCamera(pv,cam);if(ray.intersectObject(mon,true).length)pet=1});
+
+const clock=new T.Clock();
+function tick(){const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
+ pour=Math.max(0,pour-dt*0.35);pet=Math.max(0,pet-dt*0.8);
+ const m=reduce?0:1;
+ // дыхание и подпрыгивание
+ body.position.y=0.11+m*(Math.sin(t*2)*0.015+Math.abs(Math.sin(t*9))*pour*0.12);
+ head.position.y=1.42+m*(Math.sin(t*2+0.6)*0.03+Math.abs(Math.sin(t*14))*pet*0.18+pour*0.08);
+ head.rotation.x=-0.16-pour*0.12+m*Math.sin(t*1.3)*0.03;
+ arms.forEach((a,i)=>{const s=i?1:-1;a.rotation.z=s*(m*Math.sin(t*2.4+i)*0.18+pour*0.6+pet*0.3);a.rotation.x=m*Math.sin(t*1.7+i)*0.1});
+ tuft.rotation.z=m*Math.sin(t*3)*0.08;
+ tea.emissiveIntensity=0.7+pour*1.4;
+ // моргание и прищур
+ nextBlink-=dt;if(nextBlink<0){blink=1;nextBlink=2+Math.random()*3}
+ blink=Math.max(0,blink-dt*7);
+ const sq=Math.max(1-Math.sin(blink*Math.PI),1-pet*0.85);
+ eyes.forEach(e=>e.scale.y=Math.max(0.12,sq));
+ // пар
+ const hp=new T.Vector3();head.getWorldPosition(hp);
+ steam.forEach(s=>{const u=s.userData;u.t+=dt*u.sp*(1+pour*2.5);if(u.t>1){u.t=0;u.x=(Math.random()-.5)*1.4}
+  s.position.set(hp.x+u.x*(1+u.t)+Math.sin(t+u.x*5)*0.15*u.t,hp.y-0.05+u.t*2.4,hp.z+0.3+Math.cos(u.x*3)*0.2);
+  const k=0.4+u.t*1.1;s.scale.set(k,k,k);s.material.opacity=Math.sin(u.t*Math.PI)*(0.32+pour*0.45)});
+ controls.update();renderer.render(scene,cam);requestAnimationFrame(tick)}
+tick();
+window.__zav={scene,mon};
+}
+}
+</script>
+</body>
+</html>
