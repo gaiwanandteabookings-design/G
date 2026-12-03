@@ -3,75 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Заварыш — чайный монстрик</title>
+<title>Заварыш — плюшевый монстрик</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Neucha&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: тёплый, озорной, как сказка в чайной лавке.
-   IDEA: фарфоровая гайвань, которая ожила, — витрина чайного магазина с одним экспонатом.
-   PICTURE: живая 3D-модель монстрика на половину экрана, крутится пальцем.
-   COLOUR and TYPE: настоянный чай (янтарь) как поле, белый фарфор с кобальтом, листовой зелёный акцент; Neucha + Nunito.
-   LAYOUT: название, сцена с моделью и кнопками, ниже — характер и «паспорт» в две колонки. */
+/* VOICE: нежный, уютный, как витрина магазина мягких игрушек.
+   IDEA: карточка плюшевой игрушки — одна игрушка в мягком студийном свете.
+   PICTURE: живая 3D-игрушка из плюша на пол-экрана: дышит, смотрит за пальцем, мнётся от касания.
+   COLOUR and TYPE: пудрово-персиковый фон, сливочный плюш, васильковая вышивка, шалфейные листья; Comfortaa + Nunito.
+   LAYOUT: название и одна строка, сцена с кнопками, ниже характер и бирка игрушки. */
 :root{color-scheme:light dark;
- --bg:light-dark(#eaa443,#24130a);--bg2:light-dark(#d9862a,#3a1f0e);
- --ink:light-dark(#2a1407,#f7e4c6);--soft:light-dark(#5a3214,#d7b48a);
- --card:light-dark(#fff6e6,#33190b);--cob:light-dark(#1d4ca3,#8fb0ff);--leaf:#4f8a35}
+ --bg:light-dark(#f6e3d8,#2a201c);--bg2:light-dark(#ecccbc,#1c1512);
+ --ink:light-dark(#3a2a24,#f6e7df);--soft:light-dark(#7a5d50,#c9ab9c);
+ --card:light-dark(#fffaf6,#362a25);--acc:light-dark(#5d7fc4,#a9c0f2);--line:light-dark(#ead6cb,#4a3a33)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-h1,h2{font-family:Neucha,cursive;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(38px,6vw,64px)}
-h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
-.lead{font-size:17px;max-width:62ch;color:var(--soft);margin:8px 0 0}
-.stage{position:relative;margin-top:18px;height:clamp(380px,62vh,640px);border-radius:28px;
- background:radial-gradient(120% 90% at 50% 30%,var(--bg) 0%,var(--bg2) 100%);overflow:hidden;touch-action:none}
+h1,h2{font-family:Comfortaa,Nunito,sans-serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.6vw,58px)}
+h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:14px}
+.lead{font-size:17px;max-width:60ch;color:var(--soft);margin:10px 0 0}
+.stage{position:relative;margin-top:20px;height:clamp(400px,66vh,680px);border-radius:32px;overflow:hidden;touch-action:none;
+ background:radial-gradient(90% 70% at 50% 38%,light-dark(#fff4ee,#3a2c26) 0%,var(--bg) 55%,var(--bg2) 100%)}
 .stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 .stage>canvas:active{cursor:grabbing}
-.hint{position:absolute;left:16px;bottom:14px;font-size:13px;color:var(--soft);pointer-events:none}
-.load{position:absolute;inset:0;display:grid;place-items:center;font-family:Neucha,cursive;font-size:24px;color:var(--soft)}
-.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
-button{font:700 15px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);
- background:var(--card);color:var(--ink);cursor:pointer}
-button:hover{background:var(--ink);color:var(--card)}
-button:focus-visible{outline:3px solid var(--cob);outline-offset:2px}
+.hint{position:absolute;left:18px;right:18px;bottom:14px;font-size:13px;color:var(--soft);pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;font:700 20px Comfortaa,sans-serif;color:var(--soft);text-align:center;padding:20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+button{font:800 15px Nunito,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:0;
+ background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 2px 0 var(--line),0 6px 18px rgb(120 70 50/.12);transition:transform .15s}
+button:hover{transform:translateY(-1px)}
+button:active{transform:translateY(1px) scale(.98)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 button[aria-pressed=true]{background:var(--ink);color:var(--card)}
-.skins{display:flex;gap:8px;margin-left:auto;align-items:center;font-size:14px;color:var(--soft)}
-.sw{width:44px;padding:0;border-width:3px}
-.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
-.card{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,32px)}
+.skins{display:flex;gap:10px;margin-left:auto;align-items:center;font-size:14px;color:var(--soft);font-weight:700}
+.sw{width:46px;padding:0;border:4px solid var(--card)}
+.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3.5vw,44px)}
+.card{background:var(--card);border-radius:28px;padding:clamp(20px,3vw,34px)}
 .card p{margin:0 0 12px}
 ul{margin:0;padding-left:20px}li{margin-bottom:6px}
 table{width:100%;border-collapse:collapse;font-size:15px}
-td{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);vertical-align:top}
-td:first-child{color:var(--soft);width:44%;padding-right:12px}
+td{padding:10px 0;border-bottom:2px dotted var(--line);vertical-align:top}
+td:first-child{color:var(--soft);width:42%;padding-right:12px}
 tr:last-child td{border-bottom:0}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.skins{margin-left:0;width:100%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
  <h1>Заварыш</h1>
- <p class="lead">Чайный монстрик, который живёт в гайвани. Крышка — его голова, щель под ней — рот, чаинки — руки и хохолок. Покрути его пальцем.</p>
+ <p class="lead">Плюшевый монстрик-гайвань. Мягкий, как подушка, пахнет жасминовым чаем и любит, когда его тискают.</p>
 </div></header>
 
 <main class="band" style="padding-top:0"><div class="wrap">
  <div class="stage" id="stage">
-  <div class="load" id="load">Завариваем модель…</div>
-  <div class="hint">Тяни — вращать · щипок или колесо — приблизить · тап по Заварышу — погладить</div>
+  <div class="load" id="load">Шьём игрушку…</div>
+  <div class="hint">Тяни — покрутить · два пальца — приблизить · тапни по нему — потискать</div>
  </div>
  <div class="bar">
   <button id="pour">Налить чаю</button>
-  <button id="pet">Погладить</button>
-  <button id="spin" aria-pressed="true">Вращение</button>
+  <button id="pet">Потискать</button>
+  <button id="spin" aria-pressed="false">Вращение</button>
   <button id="reset">Вид спереди</button>
-  <div class="skins">Фарфор:
-   <button class="sw" data-s="0" aria-label="Белый с кобальтом" style="background:#f7f5ef"></button>
-   <button class="sw" data-s="1" aria-label="Селадон" style="background:#a9c9a4"></button>
-   <button class="sw" data-s="2" aria-label="Исинская глина" style="background:#8a4a2c"></button>
+  <div class="skins">Ткань:
+   <button class="sw" data-s="0" aria-label="Сливочный с васильковым" style="background:#f3ece2"></button>
+   <button class="sw" data-s="1" aria-label="Матча" style="background:#c6d9ad"></button>
+   <button class="sw" data-s="2" aria-label="Пуэр" style="background:#b17654"></button>
   </div>
  </div>
 </div></main>
@@ -79,185 +81,208 @@ tr:last-child td{border-bottom:0}
 <section class="band" style="padding-top:8px"><div class="wrap grid">
  <div class="card">
   <h2>Кто он такой</h2>
-  <p>Заварыш заводится в старых гайванях, где чай заваривали сотни раз. Пока вода холодная — спит и притворяется посудой. Стоит налить кипяток — крышка приподнимается, из щели выглядывают янтарные глаза, а изо рта идёт пар.</p>
+  <p>Заварыш заводится в старых гайванях, где чай заваривали сотни раз. Днём он притворяется чашкой, а вечером сползает с блюдца и греется у чайника.</p>
   <ul>
-   <li><b>Характер:</b> ворчливый, но добрый. Клацает крышкой, если чай перестоял.</li>
-   <li><b>Ест:</b> сухие чайные листья и крошки печенья с блюдца.</li>
-   <li><b>Умеет:</b> сам заваривать чай — пар у него всегда ровно 95 °C.</li>
-   <li><b>Слабость:</b> если его погладить, жмурится и мурлычет, как закипающий чайник.</li>
+   <li><b>Характер:</b> сонный и ласковый, немного ворчит, если чай перестоял.</li>
+   <li><b>Ест:</b> сухие чаинки и крошки печенья с блюдца.</li>
+   <li><b>Умеет:</b> выпускать облачка пара, когда ему хорошо.</li>
+   <li><b>Слабость:</b> обнимашки — от них у него розовеют щёчки.</li>
   </ul>
  </div>
  <div class="card">
-  <h2>Паспорт</h2>
+  <h2>Бирка игрушки</h2>
   <table>
-   <tr><td>Вид</td><td>Гайваньный хранитель</td></tr>
-   <tr><td>Рост</td><td>около 9 см с хохолком</td></tr>
-   <tr><td>Вес</td><td>180 г (с чаем — 330 г)</td></tr>
-   <tr><td>Температура</td><td>85–95 °C</td></tr>
-   <tr><td>Любимый чай</td><td>Пуэр и тегуаньинь</td></tr>
-   <tr><td>Боится</td><td>Чайных пакетиков и холодной воды</td></tr>
-   <tr><td>Звук</td><td>«Клац-клац» крышкой</td></tr>
+   <tr><td>Рост</td><td>около 18 см с хохолком</td></tr>
+   <tr><td>Вес</td><td>около 120 г</td></tr>
+   <tr><td>Тело</td><td>Плюш с вышивкой</td></tr>
+   <tr><td>Листики</td><td>Фетр с отстрочкой</td></tr>
+   <tr><td>Блюдце</td><td>Вельвет-подушка</td></tr>
+   <tr><td>Любимый чай</td><td>Жасминовый и тегуаньинь</td></tr>
+   <tr><td>Боится</td><td>Стиральной машины на 90 °C</td></tr>
   </table>
-  <p class="note">Всё про характер — выдумка для персонажа.</p>
+  <p class="note">Персонаж и характеристики придуманы для этой модели.</p>
  </div>
 </div></section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script>
+<script>setTimeout(()=>{const l=document.getElementById('load');if(l)l.textContent='Не получилось загрузить 3D. Обнови страницу.'},15000)</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 {
 const stage=document.getElementById('stage');
-if(!window.THREE){document.getElementById('load').textContent='Не удалось загрузить 3D. Обнови страницу.'}
-else{
-const T=THREE;
-const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
-renderer.outputEncoding=T.sRGBEncoding;
-stage.prepend(renderer.domElement);
-document.getElementById('load').remove();
+const R=new T.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+R.shadowMap.enabled=true;R.shadowMap.type=T.VSMShadowMap;
+stage.prepend(R.domElement);document.getElementById('load').remove();
 
 const scene=new T.Scene();
-const cam=new T.PerspectiveCamera(35,1,0.1,100);
-const controls=new T.OrbitControls(cam,renderer.domElement);
-controls.enableDamping=true;controls.target.set(0,1.05,0);
-controls.minDistance=4;controls.maxDistance=12;controls.maxPolarAngle=Math.PI*0.52;
-controls.autoRotate=true;controls.autoRotateSpeed=1.4;
-function front(){cam.position.set(0,2.2,7.2);controls.target.set(0,1.05,0);controls.update()}
-front();
+const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new T.PerspectiveCamera(30,1,0.1,100);
+const ctl=new OrbitControls(cam,R.domElement);
+ctl.enableDamping=true;ctl.minDistance=4.5;ctl.maxDistance=13;ctl.maxPolarAngle=Math.PI*0.5;ctl.enablePan=false;ctl.autoRotateSpeed=1.2;
+const front=()=>{cam.position.set(0,2.4,8.4);ctl.target.set(0,1.15,0);ctl.update()};front();
 
-scene.add(new T.HemisphereLight(0xfff3dd,0x6a3a14,0.75));
-const sun=new T.DirectionalLight(0xffffff,1.0);sun.position.set(3,6,4);sun.castShadow=true;
-sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3});scene.add(sun);
-const rim=new T.DirectionalLight(0xffc37a,0.5);rim.position.set(-4,3,-4);scene.add(rim);
-const floor=new T.Mesh(new T.PlaneGeometry(14,14),new T.ShadowMaterial({opacity:0.28}));
+const key=new T.DirectionalLight(0xfff0e4,2.2);key.position.set(2.5,6,4.5);key.castShadow=true;
+key.shadow.mapSize.set(1024,1024);key.shadow.radius=14;key.shadow.blurSamples=20;key.shadow.bias=-0.0005;
+Object.assign(key.shadow.camera,{left:-3,right:3,top:3,bottom:-3,near:1,far:15});scene.add(key);
+const fill=new T.DirectionalLight(0xffd9c8,0.6);fill.position.set(-5,2,2);scene.add(fill);
+const back=new T.DirectionalLight(0xffffff,0.9);back.position.set(-2,4,-5);scene.add(back);
+const floor=new T.Mesh(new T.PlaneGeometry(20,20),new T.ShadowMaterial({opacity:0.16,color:0x5a2d1c}));
 floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+// мягкая контактная тень
+{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const r=g.createRadialGradient(64,64,0,64,64,64);
+ r.addColorStop(0,'rgba(80,40,25,.45)');r.addColorStop(.6,'rgba(80,40,25,.12)');r.addColorStop(1,'rgba(80,40,25,0)');g.fillStyle=r;g.fillRect(0,0,128,128);
+ const m=new T.Mesh(new T.PlaneGeometry(4.2,4.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));
+ m.rotation.x=-Math.PI/2;m.position.y=0.003;scene.add(m)}
 
-/* роспись фарфора */
-const SK=[{base:'#f7f5ef',ink:'#1d4ca3'},{base:'#b5d1b0',ink:'#4d7a56'},{base:'#8a4a2c',ink:'#d39a62'}];
-function paint(s,lid){
- const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');
- g.fillStyle=s.base;g.fillRect(0,0,1024,512);g.strokeStyle=s.ink;g.fillStyle=s.ink;g.lineCap='round';
- if(lid){g.lineWidth=14;g.beginPath();g.moveTo(0,40);g.lineTo(1024,40);g.stroke();
-  for(let i=0;i<8;i++){const x=64+i*128;g.lineWidth=6;g.beginPath();g.arc(x,150,26,0,Math.PI*2);g.stroke();g.beginPath();g.arc(x,150,9,0,Math.PI*2);g.fill()}
- }else{
-  g.lineWidth=16;[[30],[70]].forEach(([y])=>{g.beginPath();g.moveTo(0,y);g.lineTo(1024,y);g.stroke()});
-  g.lineWidth=7;for(let i=0;i<6;i++){const x=85+i*171,y=230+(i%2)*60;
-   for(let k=0;k<3;k++){g.beginPath();g.arc(x+k*34-34,y,22+k%2*8,Math.PI,0);g.stroke()}
-   g.beginPath();g.moveTo(x-80,y+12);g.quadraticCurveTo(x,y+40,x+80,y+12);g.stroke()}
-  g.lineWidth=12;g.beginPath();g.moveTo(0,470);g.lineTo(1024,470);g.stroke();
- }
- const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=4;return t;
-}
-const V=(a)=>a.map(([x,y])=>new T.Vector2(x,y));
-const porc=new T.MeshStandardMaterial({roughness:0.28,metalness:0});
-const porcLid=new T.MeshStandardMaterial({roughness:0.28,metalness:0});
-const plain=new T.MeshStandardMaterial({color:0xf7f5ef,roughness:0.3});
-const white=new T.MeshStandardMaterial({color:0xffffff,roughness:0.2});
-const black=new T.MeshStandardMaterial({color:0x1a0d05,roughness:0.15});
-const amber=new T.MeshStandardMaterial({color:0xd98a1c,roughness:0.3,emissive:0x5a2a00,emissiveIntensity:0.6});
-const tea=new T.MeshStandardMaterial({color:0xb4560e,roughness:0.1,emissive:0x8a3a00,emissiveIntensity:0.7});
-const leafM=new T.MeshStandardMaterial({color:0x4f8a35,roughness:0.55,side:T.DoubleSide});
-const pink=new T.MeshStandardMaterial({color:0xff8a8a,roughness:0.6,transparent:true,opacity:0.75});
-const sh=(m)=>{m.castShadow=true;m.receiveShadow=true;return m};
+/* ---------- ткани ---------- */
+function noiseH(n,cell,oct){const h=new Float32Array(n*n);
+ for(let o=0;o<oct;o++){const c=Math.max(1,cell>>o),g=n/c|0,G=[];for(let i=0;i<g*g;i++)G.push(Math.random());
+  const amp=1/(o+1);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const fx=x/c,fy=y/c,x0=fx|0,y0=fy|0,tx=fx-x0,ty=fy-y0,
+   sx=tx*tx*(3-2*tx),sy=ty*ty*(3-2*ty),a=G[(y0%g)*g+x0%g],b=G[(y0%g)*g+(x0+1)%g],c2=G[((y0+1)%g)*g+x0%g],d=G[((y0+1)%g)*g+(x0+1)%g];
+   h[y*n+x]+=amp*((a*(1-sx)+b*sx)*(1-sy)+(c2*(1-sx)+d*sx)*sy)}}
+ for(let i=0;i<h.length;i++)h[i]+=Math.random()*0.35;return h}
+function toNormal(h,n,str){const c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),im=g.createImageData(n,n);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const L=h[y*n+(x-1+n)%n],Rr=h[y*n+(x+1)%n],U=h[((y-1+n)%n)*n+x],D=h[((y+1)%n)*n+x];
+  let nx=(L-Rr)*str,ny=(D-U)*str,nz=1,l=Math.hypot(nx,ny,nz);const i=(y*n+x)*4;
+  im.data[i]=(nx/l*.5+.5)*255;im.data[i+1]=(ny/l*.5+.5)*255;im.data[i+2]=(nz/l*.5+.5)*255;im.data[i+3]=255}
+ g.putImageData(im,0,0);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
+const furN=toNormal(noiseH(256,8,3),256,2.2);
+const cordH=new Float32Array(256*256);for(let y=0;y<256;y++)for(let x=0;x<256;x++)cordH[y*256+x]=Math.pow(Math.abs(Math.sin(x/256*Math.PI*8)),0.6)*1.4+Math.random()*0.25;
+const cordN=toNormal(cordH,256,4);
+function fur(rep){const t=furN.clone();t.needsUpdate=true;t.repeat.set(rep[0],rep[1]);return t}
+function fabric(color,o={}){return new T.MeshPhysicalMaterial({color,roughness:o.r??0.92,sheen:1,sheenRoughness:o.sr??0.45,
+ sheenColor:new T.Color(o.sc??0xffffff),normalMap:o.n??fur(o.rep??[6,3]),normalScale:new T.Vector2(o.ns??0.3,o.ns??0.3),envMapIntensity:0.9})}
+// роспись-вышивка на теле
+function embroidery(base,ink){const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');
+ g.fillStyle=base;g.fillRect(0,0,1024,512);
+ const im=g.getImageData(0,0,1024,512);for(let i=0;i<im.data.length;i+=4){const v=(Math.random()-.5)*10;im.data[i]+=v;im.data[i+1]+=v;im.data[i+2]+=v}g.putImageData(im,0,0);
+ g.strokeStyle=ink;g.lineCap='round';g.lineJoin='round';
+ g.lineWidth=10;g.setLineDash([16,8]);g.beginPath();g.moveTo(0,420);g.lineTo(1024,420);g.stroke();g.setLineDash([]);
+ g.lineWidth=9;for(let i=0;i<6;i++){const x=85+i*171,y=232;
+  if(i===5)continue; // спереди — место для мордочки
+  for(let k=0;k<3;k++){g.beginPath();g.arc(x+(k-1)*30,y-(k===1?8:0),18+(k===1?8:0),Math.PI,0);g.stroke()}
+  g.beginPath();g.moveTo(x-62,y+4);g.quadraticCurveTo(x,y+30,x+62,y+4);g.stroke()}
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t}
 
-const mon=new T.Group();mon.name='Zavarysh';scene.add(mon);
-// блюдце
-const saucer=sh(new T.Mesh(new T.LatheGeometry(V([[0,0.02],[0.9,0.02],[1.05,0],[1.25,0.06],[1.5,0.17],[1.56,0.2],[1.5,0.21],[1.22,0.12],[0,0.11]]),64),plain));
-mon.add(saucer);
-// тело-чашка
-const body=new T.Group();body.position.y=0.11;mon.add(body);
-const outer=sh(new T.Mesh(new T.LatheGeometry(V([[0.001,0],[0.42,0],[0.46,0.1],[0.52,0.16],[0.76,0.38],[0.95,0.72],[1.05,1.02],[1.13,1.16]]),64),porc));
-body.add(outer);
-body.add(new T.Mesh(new T.LatheGeometry(V([[1.13,1.16],[1.09,1.17],[1.0,0.95],[0.88,0.68],[0.66,0.4],[0.001,0.28]]),64),plain));
-const teaTop=new T.Mesh(new T.CircleGeometry(0.97,48),tea);teaTop.rotation.x=-Math.PI/2;teaTop.position.y=0.9;body.add(teaTop);
-// лапки
-[-0.42,0.42].forEach(x=>{const f=sh(new T.Mesh(new T.SphereGeometry(0.2,24,16),plain));f.scale.set(1,0.55,1.35);f.position.set(x,0.06,0.68);body.add(f)});
-// клыки снизу на краю чашки
-[-0.62,0.62].forEach(x=>{const t=sh(new T.Mesh(new T.ConeGeometry(0.07,0.2,12),white));t.position.set(x,1.24,Math.sqrt(1.2-x*x)*0.86);body.add(t)});
-// листики-руки
-function leafGeo(len,w){const s=new T.Shape();s.moveTo(0,0);s.bezierCurveTo(w,len*0.25,w*0.9,len*0.75,0,len);s.bezierCurveTo(-w*0.9,len*0.75,-w,len*0.25,0,0);
- return new T.ExtrudeGeometry(s,{depth:0.025,bevelEnabled:true,bevelThickness:0.015,bevelSize:0.015,bevelSegments:2,curveSegments:16})}
-const vein=new T.MeshStandardMaterial({color:0x2f5e1e});
-function leaf(len,w){const g=new T.Group();const m=sh(new T.Mesh(leafGeo(len,w),leafM));g.add(m);
- const v=new T.Mesh(new T.CylinderGeometry(0.012,0.012,len*0.85,6),vein);v.position.set(0,len*0.45,0.045);g.add(v);return g}
-const arms=[-1,1].map(s=>{const pivot=new T.Group();pivot.position.set(s*0.98,0.72,0.1);
- const l=leaf(0.75,0.28);l.rotation.z=-s*1.15;l.rotation.y=s*0.3;pivot.add(l);body.add(pivot);return pivot});
-// голова-крышка
-const head=new T.Group();head.position.y=1.42;head.rotation.x=-0.16;body.add(head);
-const lid=sh(new T.Mesh(new T.LatheGeometry(V([[0.001,-0.12],[0.9,-0.12],[0.92,-0.02],[1.16,-0.01],[1.18,0.05],[1.05,0.2],[0.78,0.38],[0.45,0.48],[0.24,0.5],[0.21,0.55],[0.27,0.6],[0.3,0.68],[0.24,0.74],[0.001,0.75]]),64),porcLid));
+const SK=[
+ {body:'#f3ece2',ink:'#5d7fc4',lid:'#a9bfeb',sauce:'#d9c7b5',leaf:'#86ad6a',cheek:'#f2a3a0'},
+ {body:'#cfe0b6',ink:'#5f8a46',lid:'#f2efe1',sauce:'#a8c08c',leaf:'#6f9a52',cheek:'#f4a6a0'},
+ {body:'#b77b58',ink:'#f2dcc0',lid:'#7d4a33',sauce:'#d9b593',leaf:'#7ea35f',cheek:'#f09a8a'}];
+
+const mBody=fabric(0xffffff,{rep:[18,9]}),mLid=fabric(0xffffff,{rep:[18,6]}),mPom=fabric(0xffffff,{ns:0.9,rep:[4,4],sr:0.3});
+const mSau=fabric(0xffffff,{n:cordN,rep:[6,1],ns:0.8}),mLeaf=fabric(0xffffff,{r:1,sr:0.6,ns:0.35,rep:[2,2]});
+mLeaf.side=T.DoubleSide;
+const mCheek=fabric(0xffffff,{ns:0.4});
+const mThread=new T.MeshStandardMaterial({color:0x3a2219,roughness:0.85});
+const mVein=new T.MeshStandardMaterial({color:0x4a6b33,roughness:0.9});
+const mBead=new T.MeshPhysicalMaterial({color:0x0c0806,roughness:0.08,clearcoat:1,clearcoatRoughness:0.05});
+const mCloud=fabric(0xffffff,{ns:0.5,rep:[4,4],sr:0.3});
+const sh=m=>{m.castShadow=true;m.receiveShadow=true;return m};
+
+/* ---------- геометрия ---------- */
+function lathe(pts,seg=96,n=60){const c=new T.SplineCurve(pts.map(([x,y])=>new T.Vector2(x,y)));return new T.LatheGeometry(c.getPoints(n),seg)}
+// пухлые дольки со швами
+function puff(geo,N,dent){const p=geo.attributes.position,v=new T.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const th=Math.atan2(v.x,v.z),s=Math.abs(Math.sin(N*th/2));
+  const k=1-dent*Math.pow(1-s,5)+dent*0.35*Math.sqrt(s);p.setXYZ(i,v.x*k,v.y,v.z*k)}
+ geo.computeVertexNormals();return geo}
+
+const toy=new T.Group();toy.name='Zavarysh';scene.add(toy);
+const saucer=sh(new T.Mesh(lathe([[0,0.02],[0.9,0.02],[1.35,0.04],[1.62,0.12],[1.66,0.2],[1.55,0.27],[1.3,0.25],[0.9,0.2],[0,0.19]],96,40),mSau));
+toy.add(saucer);
+
+const hop=new T.Group();toy.add(hop);           // прыжки
+const squash=new T.Group();squash.position.y=0.22;hop.add(squash);  // мнётся
+const turn=new T.Group();squash.add(turn);      // поворот к пальцу
+const body=sh(new T.Mesh(puff(lathe([[0.001,0],[0.4,0],[0.62,0.06],[0.82,0.24],[0.97,0.55],[1.06,0.9],[1.1,1.18],[1.08,1.34],[0.98,1.42],[0.7,1.45],[0.001,1.46]]),6,0.05),mBody));
+body.rotation.y=Math.PI/6;turn.add(body);
+const head=new T.Group();head.position.y=1.36;turn.add(head);
+const lid=sh(new T.Mesh(puff(lathe([[0.001,0],[0.9,0],[1.14,0.02],[1.2,0.09],[1.14,0.2],[0.92,0.34],[0.6,0.46],[0.3,0.51],[0.001,0.52]]),8,0.04),mLid));
 head.add(lid);
-// зубки под крышкой
-[-0.5,-0.18,0.18,0.5].forEach(x=>{const t=sh(new T.Mesh(new T.ConeGeometry(0.075,0.18,12),white));t.rotation.x=Math.PI;t.position.set(x,-0.17,Math.sqrt(0.92-x*x)*0.98);head.add(t)});
-// язык-чаинка
-const tongue=leaf(0.55,0.2);tongue.rotation.set(Math.PI*0.86,0,0.12);tongue.position.set(0.12,-0.12,0.98);head.add(tongue);
-// глаза
-const eyes=[-0.38,0.38].map(x=>{const e=new T.Group();e.position.set(x,0.27,0.83);e.rotation.set(-0.45,x*0.5,0);
- const ball=sh(new T.Mesh(new T.SphereGeometry(0.2,32,24),white));e.add(ball);
- const iris=new T.Mesh(new T.SphereGeometry(0.13,32,16),amber);iris.scale.z=0.45;iris.position.z=0.15;e.add(iris);
- const pupil=new T.Mesh(new T.SphereGeometry(0.07,24,16),black);pupil.scale.z=0.4;pupil.position.z=0.205;e.add(pupil);
- const hl=new T.Mesh(new T.SphereGeometry(0.03,12,8),white);hl.position.set(0.05,0.05,0.23);e.add(hl);
- head.add(e);return e});
-[-0.66,0.66].forEach(x=>{const c=new T.Mesh(new T.SphereGeometry(0.1,20,12),pink);c.scale.set(1.3,0.55,0.4);c.position.set(x,0.1,0.85);c.rotation.y=x*0.6;head.add(c)});
-// хохолок из чаинок
-const tuft=new T.Group();tuft.position.y=0.72;head.add(tuft);
-[[-0.45,0.25],[0,0.0],[0.45,-0.2]].forEach(([rz,ry],i)=>{const l=leaf(i===1?0.6:0.48,0.17);l.rotation.set(-0.15,ry,rz);tuft.add(l)});
+const pom=sh(new T.Mesh(new T.IcosahedronGeometry(0.2,5),mPom));
+{const p=pom.geometry.attributes.position,v=new T.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);v.multiplyScalar(1+(Math.random()-.5)*0.05);p.setXYZ(i,v.x,v.y,v.z)}pom.geometry.computeVertexNormals()}
+pom.position.y=0.62;head.add(pom);
 
-/* пар */
-function puffTex(){const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');
- const r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new T.CanvasTexture(c)}
-const pt=puffTex();const steam=[];
-for(let i=0;i<22;i++){const s=new T.Sprite(new T.SpriteMaterial({map:pt,transparent:true,depthWrite:false,opacity:0}));s.userData={t:Math.random(),x:(Math.random()-.5)*1.4,sp:0.18+Math.random()*0.15};scene.add(s);steam.push(s)}
+// точка на поверхности тела
+const ray=new T.Raycaster();
+function onBody(y,a,mesh=body){mesh.updateWorldMatrix(true,false);const o=new T.Vector3(Math.sin(a)*5,y,Math.cos(a)*5);
+ turn.localToWorld(o);const tgt=turn.localToWorld(new T.Vector3(0,y,0));ray.set(o,tgt.sub(o).normalize());
+ const h=ray.intersectObject(mesh,false)[0];const p=turn.worldToLocal(h.point.clone());
+ const nrm=h.face.normal.clone().transformDirection(mesh.matrixWorld);const inv=new T.Matrix4().copy(turn.matrixWorld).invert();nrm.transformDirection(inv);return{p,n:nrm}}
+function stick(obj,y,a,off=0){const {p,n}=onBody(y,a);obj.position.copy(p).addScaledVector(n,off);obj.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),n);turn.add(obj);return obj}
+scene.updateMatrixWorld(true);
 
-function skin(i){const s=SK[i];porc.map&&porc.map.dispose();porcLid.map&&porcLid.map.dispose();
- porc.map=paint(s,false);porcLid.map=paint(s,true);porc.needsUpdate=porcLid.needsUpdate=true;
- plain.color.set(s.base);document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===i)))}
+// мордочка: бусинки, вышитая улыбка, щёчки
+[-0.27,0.27].forEach(a=>{const e=sh(new T.Mesh(new T.SphereGeometry(0.085,32,20),mBead));e.scale.z=0.75;stick(e,0.98,a,0.01)});
+const smile=new T.Group();stick(smile,0.8,0,0.008);
+smile.add(new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(new T.Vector3(-0.1,0.03,0),new T.Vector3(0,-0.07,0.02),new T.Vector3(0.1,0.03,0)),24,0.014,8),mThread));
+const cheeks=[-0.5,0.5].map(a=>{const c=new T.Mesh(new T.SphereGeometry(0.12,24,16),mCheek);c.scale.set(1.15,0.75,0.25);return stick(c,0.84,a,0)});
+
+// фетровые листики
+function leafGeo(len,w){const s=new T.Shape();s.moveTo(0,0);s.bezierCurveTo(w,len*0.2,w*1.05,len*0.7,0,len);s.bezierCurveTo(-w*1.05,len*0.7,-w,len*0.2,0,0);
+ const g=new T.ExtrudeGeometry(s,{depth:0.03,bevelEnabled:true,bevelThickness:0.035,bevelSize:0.035,bevelSegments:5,curveSegments:24});g.translate(0,0,-0.015);return g}
+function leaf(len,w){const g=new T.Group();g.add(sh(new T.Mesh(leafGeo(len,w),mLeaf)));
+ const v=new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(new T.Vector3(0,0.06,0.052),new T.Vector3(0.02,len*0.5,0.06),new T.Vector3(0,len*0.86,0.05)),20,0.011,6),mVein);g.add(v);
+ const v2=v.clone();v2.position.z=-0.104;g.add(v2);return g}
+const arms=[-1,1].map(s=>{const pv=new T.Group();const {p}=onBody(0.72,s*Math.PI/2);pv.position.copy(p);turn.add(pv);
+ const l=leaf(0.8,0.3);l.rotation.set(0,s*0.35,-s*1.2);pv.add(l);return pv});
+const tuft=new T.Group();tuft.position.y=0.74;head.add(tuft);
+[[-0.5,0.3,0.5],[0,0,0.62],[0.5,-0.3,0.5]].forEach(([rz,ry,len])=>{const l=leaf(len,0.19);l.rotation.set(-0.12,ry,rz);tuft.add(l)});
+// лапки
+const feet=[-0.38,0.38].map(x=>{const f=sh(new T.Mesh(new T.SphereGeometry(0.22,32,20),mLid));f.scale.set(1,0.6,1.3);f.position.set(x,0.06,0.62);squash.add(f);return f});
+
+// плюшевые облачка пара
+const clouds=[[-0.55,2.75,0.1,0.8],[0.6,3.1,-0.1,0.6]].map(([x,y,z,s],i)=>{const g=new T.Group();
+ [[0,0,0,0.22],[0.22,-0.04,0,0.17],[-0.2,-0.05,0,0.16],[0.06,0.12,0,0.16]].forEach(([a,b,c,r])=>{const m=sh(new T.Mesh(new T.SphereGeometry(r,32,20),mCloud));m.position.set(a,b,c);g.add(m)});
+ g.position.set(x,y,z);g.scale.setScalar(s);g.userData={x,y,s,ph:i*2};toy.add(g);return g});
+
+function skin(i){const s=SK[i];mBody.map&&mBody.map.dispose();mBody.map=embroidery(s.body,s.ink);mBody.color.set(0xffffff);mBody.needsUpdate=true;
+ mLid.color.set(s.lid);mPom.color.set(s.body);mSau.color.set(s.sauce);mLeaf.color.set(s.leaf);mLeaf.sheenColor.set(s.leaf).offsetHSL(0,0,0.2);
+ mCheek.color.set(s.cheek);mCloud.color.set(i===2?'#fbf3ea':'#ffffff');
+ document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.s===i)))}
 skin(0);
 
-/* размеры */
-const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
- cam.fov=w<520?48:35;cam.updateProjectionMatrix()});ro.observe(stage);
-
-/* действия */
-let pour=0,pet=0,blink=0,nextBlink=2;
+/* ---------- жизнь ---------- */
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<560?44:30;cam.updateProjectionMatrix()});ro.observe(stage);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(reduce)controls.autoRotate=false,document.getElementById('spin').setAttribute('aria-pressed','false');
-document.getElementById('pour').onclick=()=>{pour=1};
-document.getElementById('pet').onclick=()=>{pet=1};
-document.getElementById('reset').onclick=front;
-document.getElementById('spin').onclick=e=>{controls.autoRotate=!controls.autoRotate;e.currentTarget.setAttribute('aria-pressed',String(controls.autoRotate))};
+let sq=0,sv=0,hy=0,hv=0,joy=0,look=new T.Vector2(),lookT=new T.Vector2(),lastMove=0;
+function petIt(){sv-=4.2;joy=1}
+function pourIt(){if(hy<0.01)hv=3.2;joy=1}
+document.getElementById('pour').onclick=pourIt;document.getElementById('pet').onclick=petIt;document.getElementById('reset').onclick=front;
+document.getElementById('spin').onclick=e=>{ctl.autoRotate=!ctl.autoRotate;e.currentTarget.setAttribute('aria-pressed',String(ctl.autoRotate))};
 document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>skin(+b.dataset.s));
-const ray=new T.Raycaster(),pv=new T.Vector2();let down=null;
-renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
-renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
- const r=renderer.domElement.getBoundingClientRect();pv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
- ray.setFromCamera(pv,cam);if(ray.intersectObject(mon,true).length)pet=1});
+const pv=new T.Vector2();let down=null;
+R.domElement.addEventListener('pointermove',e=>{const r=R.domElement.getBoundingClientRect();lookT.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);lastMove=clock.elapsedTime});
+R.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ const r=R.domElement.getBoundingClientRect();pv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ ray.setFromCamera(pv,cam);if(ray.intersectObject(toy,true).length)petIt()});
 
 const clock=new T.Clock();
-function tick(){const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime;
- pour=Math.max(0,pour-dt*0.35);pet=Math.max(0,pet-dt*0.8);
- const m=reduce?0:1;
- // дыхание и подпрыгивание
- body.position.y=0.11+m*(Math.sin(t*2)*0.015+Math.abs(Math.sin(t*9))*pour*0.12);
- head.position.y=1.42+m*(Math.sin(t*2+0.6)*0.03+Math.abs(Math.sin(t*14))*pet*0.18+pour*0.08);
- head.rotation.x=-0.16-pour*0.12+m*Math.sin(t*1.3)*0.03;
- arms.forEach((a,i)=>{const s=i?1:-1;a.rotation.z=s*(m*Math.sin(t*2.4+i)*0.18+pour*0.6+pet*0.3);a.rotation.x=m*Math.sin(t*1.7+i)*0.1});
- tuft.rotation.z=m*Math.sin(t*3)*0.08;
- tea.emissiveIntensity=0.7+pour*1.4;
- // моргание и прищур
- nextBlink-=dt;if(nextBlink<0){blink=1;nextBlink=2+Math.random()*3}
- blink=Math.max(0,blink-dt*7);
- const sq=Math.max(1-Math.sin(blink*Math.PI),1-pet*0.85);
- eyes.forEach(e=>e.scale.y=Math.max(0.12,sq));
- // пар
- const hp=new T.Vector3();head.getWorldPosition(hp);
- steam.forEach(s=>{const u=s.userData;u.t+=dt*u.sp*(1+pour*2.5);if(u.t>1){u.t=0;u.x=(Math.random()-.5)*1.4}
-  s.position.set(hp.x+u.x*(1+u.t)+Math.sin(t+u.x*5)*0.15*u.t,hp.y-0.05+u.t*2.4,hp.z+0.3+Math.cos(u.x*3)*0.2);
-  const k=0.4+u.t*1.1;s.scale.set(k,k,k);s.material.opacity=Math.sin(u.t*Math.PI)*(0.32+pour*0.45)});
- controls.update();renderer.render(scene,cam);requestAnimationFrame(tick)}
-tick();
-window.__zav={scene,mon};
-}
+R.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),0.05),t=clock.elapsedTime,m=reduce?0:1;
+ // пружина сжатия
+ sv+=(-60*sq-7*sv)*dt;sq+=sv*dt;
+ // прыжок
+ if(hy>0||hv>0){hv-=9.8*dt;hy+=hv*dt;if(hy<0){hy=0;sv-=Math.min(3,-hv*0.9);hv=0}}
+ joy=Math.max(0,joy-dt*0.4);
+ const br=m*Math.sin(t*2.2)*0.018;
+ squash.scale.set(1-sq*0.5-br*0.5,1+sq+br,1-sq*0.5-br*0.5);
+ hop.position.y=hy;
+ // взгляд за пальцем, а если тихо — осматривается сам
+ if(t-lastMove>3)lookT.set(Math.sin(t*0.45)*0.6,Math.sin(t*0.7)*0.25);
+ look.lerp(lookT,1-Math.exp(-dt*4));
+ turn.rotation.y=m*look.x*0.45;turn.rotation.x=-m*look.y*0.12;
+ head.rotation.z=m*(Math.sin(t*1.3)*0.04-look.x*0.06);head.rotation.x=m*(Math.sin(t*1.1)*0.03-joy*0.08);
+ arms.forEach((a,i)=>{const s=i?1:-1;a.rotation.z=s*m*(Math.sin(t*2.6+i*1.4)*0.12+joy*0.45*Math.abs(Math.sin(t*8)));a.rotation.x=m*Math.sin(t*1.9+i)*0.1});
+ tuft.rotation.z=m*Math.sin(t*3.1)*0.07;tuft.rotation.x=m*Math.sin(t*2.3)*0.05;
+ cheeks.forEach(c=>c.material.emissive.setRGB(0.5*joy,0.08*joy,0.08*joy));
+ clouds.forEach(c=>{const u=c.userData;c.position.y=u.y+hy*0.6+m*Math.sin(t*1.2+u.ph)*0.08;c.position.x=u.x+m*Math.sin(t*0.8+u.ph)*0.05;c.scale.setScalar(u.s*(1+joy*0.35))});
+ ctl.update();R.render(scene,cam)});
+window.__zav={scene,toy,T};
 }
 </script>
 </body>
