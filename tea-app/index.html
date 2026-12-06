@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вдвоём — чай на расстоянии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый и уверенный, как питч продукта, который хочется попробовать прямо сейчас.
+   IDEA: две чашки на разных концах карты, налитые в одну минуту — «чайная комната» на двоих.
+   PICTURE: живой прототип приложения в телефоне: две чашки наполняются синхронно, вкусы совпадают.
+   COLOUR and TYPE: нефритовое поле, тёплая бумага, абрикосовый акцент и цвет настоя в чашках; Unbounded + Manrope.
+   LAYOUT: заголовок, телефон и шаги рядом (шаг переключает экран), затем почему это бомба, деньги и план запуска. */
+:root{color-scheme:light dark;
+ --jade:light-dark(#1d5a4a,#123a30);--jade2:light-dark(#23705c,#1a4b3e);--paper:light-dark(#fbf8f2,#1b1a17);
+ --ink:light-dark(#1f2a26,#efe9de);--soft:light-dark(#5d6b65,#b5ada0);--on:#f6f1e6;--onsoft:#c8dcd2;
+ --apr:#f2994a;--apr2:#e07f2c;--card:light-dark(#ffffff,#26241f);--line:light-dark(#e6e0d4,#3a362f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;text-wrap:balance;margin:0;font-weight:700}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,34px);margin-bottom:16px}h3{font-size:17px;margin-bottom:6px;font-weight:500}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--jade);color:var(--on)}
+.hero .lead{color:var(--onsoft);font-size:18px;max-width:60ch;margin:14px 0 0}
+.stagegrid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:clamp(24px,4vw,64px);margin-top:clamp(24px,4vw,44px);align-items:start}
+.phone{width:380px;height:780px;border-radius:52px;background:#0f1513;padding:12px;box-shadow:0 30px 60px rgb(0 0 0/.35),inset 0 0 0 2px #2c3a35;justify-self:center}
+.screen{height:100%;border-radius:42px;overflow:hidden;background:#fbf8f2;color:#1f2a26;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:110px;height:30px;background:#0f1513;border-radius:20px;z-index:3}
+#app{flex:1;overflow-y:auto;padding:52px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;width:100%;
+ padding:16px 18px;border-radius:22px;background:var(--jade2);color:var(--on);min-height:44px}
+.steps button:focus-visible{outline:3px solid var(--apr);outline-offset:2px}
+.steps button[aria-current=true]{background:var(--on);color:#1f2a26}
+.steps .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 17px Unbounded,sans-serif;background:rgb(255 255 255/.12)}
+.steps button[aria-current=true] .n{background:var(--apr);color:#fff}
+.steps p{margin:2px 0 0;color:var(--onsoft);font-size:15px}.steps button[aria-current=true] p{color:#5d6b65}
+.steps h3{font-size:16px}
+/* приложение */
+.a-h{font:700 22px Unbounded,sans-serif;line-height:1.15;margin:0}
+.a-sub{color:#5d6b65;font-size:14px;margin:0}
+.a-card{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 1px 0 #e6e0d4,0 8px 20px rgb(31 42 38/.06)}
+.a-card.jade{background:#1d5a4a;color:#f6f1e6}.a-card.jade .a-sub{color:#c8dcd2}
+.a-btn{all:unset;box-sizing:border-box;cursor:pointer;display:block;text-align:center;width:100%;min-height:52px;line-height:52px;border-radius:18px;
+ background:#f2994a;color:#fff;font:800 16px Manrope,sans-serif}
+.a-btn:hover{background:#e07f2c}.a-btn:focus-visible{outline:3px solid #1d5a4a;outline-offset:2px}
+.a-btn.ghost{background:#efe9de;color:#1f2a26}.a-btn[disabled]{opacity:.55;cursor:default;background:#c9bfae}
+.a-row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.a-back{all:unset;cursor:pointer;font-weight:800;color:#1d5a4a;font-size:14px;min-height:32px}
+.half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.half div{background:rgb(255 255 255/.1);border-radius:14px;padding:10px;font-size:13px;line-height:1.35}
+.half b{display:block;font-size:14px}
+.diary{display:grid;gap:8px}.diary div{border-top:1px solid #e6e0d4;padding-top:8px;font-size:14px}.diary small{color:#5d6b65;display:block}
+.tz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center}
+.tz div{background:#fff;border-radius:18px;padding:12px 6px}.tz b{font:700 30px Unbounded,sans-serif;display:block;white-space:nowrap}
+.tz small{color:#5d6b65}
+input[type=range]{width:100%;accent-color:#f2994a;height:44px}
+.warn{font-size:13px;color:#b4561a;min-height:20px;margin:0}
+.cups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;text-align:center}
+.cups svg{width:100%;height:auto;display:block}
+.cups b{font-size:14px}.cups small{display:block;color:#5d6b65;font-size:12px;min-height:18px}
+.timer{display:flex;align-items:center;gap:14px}
+.timer svg{width:78px;height:78px;flex:none}
+.timer b{font:700 26px Unbounded,sans-serif;display:block;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:13px;font-weight:700;padding:6px 11px;border-radius:999px;background:#efe9de;min-height:20px;position:relative}
+.chip[aria-pressed=true]{background:#1d5a4a;color:#fff}
+.chip.her{box-shadow:inset 0 0 0 2px #f2994a}
+.chip.match{background:#f2994a;color:#fff}
+.chip:focus-visible{outline:2px solid #1d5a4a}
+.msgs{display:grid;gap:6px}
+.msg{background:#e7f0eb;border-radius:14px 14px 14px 4px;padding:7px 11px;font-size:14px;justify-self:start;max-width:85%;animation:pop .3s}
+.msg.me{background:#fde6d1;border-radius:14px 14px 4px 14px;justify-self:end}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.mini{display:flex;gap:8px;flex-wrap:wrap}
+.mini button{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:#1d5a4a;padding:6px 10px;border-radius:10px;background:#e7f0eb}
+.mini button[aria-pressed=true]{background:#1d5a4a;color:#fff}
+.post{background:linear-gradient(160deg,#1d5a4a,#2d7a63);color:#f6f1e6;border-radius:26px;padding:20px 18px;position:relative;overflow:hidden}
+.post .big{font:700 24px Unbounded,sans-serif;line-height:1.15;margin:6px 0 10px}
+.post dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;font-size:14px}
+.post dt{color:#c8dcd2}.post dd{margin:0;font-weight:700}
+.toast{position:absolute;left:16px;right:16px;bottom:16px;background:#1f2a26;color:#fff;padding:12px 14px;border-radius:16px;font-size:14px;font-weight:700;
+ opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;z-index:4}
+.toast.on{opacity:1;transform:none}
+/* текст */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.box{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 1px 0 var(--line)}
+.box p{margin:0;color:var(--soft)}
+.big2{font:700 clamp(30px,4vw,44px) Unbounded,sans-serif;color:var(--apr2);display:block;margin-bottom:6px;white-space:nowrap}
+table{width:100%;border-collapse:collapse}td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:800;width:34%;padding-right:14px}tr:last-child td{border-bottom:0}
+ol.plan{margin:0;padding-left:22px}ol.plan li{margin-bottom:10px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.stagegrid{grid-template-columns:minmax(0,1fr)}.phone{width:min(380px,100%)}}
+@media(max-width:600px){.phone{width:100%;height:740px;padding:0;border-radius:30px;box-shadow:0 14px 30px rgb(0 0 0/.3)}.screen{border-radius:30px}.notch{display:none}#app{padding-top:22px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:2px 0;width:auto}}
+@media(prefers-reduced-motion:reduce){.msg{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="wrap">
+ <h1>Вдвоём — чай с тем, кто далеко</h1>
+ <p class="lead">Парный набор чая: одна половина приходит вам, вторая — вашему человеку в другой город или страну. В назначенный вечер вы завариваете его вместе: общий таймер, две чашки на одном экране, совпавшие вкусы и открытка на память.</p>
+ <div class="stagegrid">
+  <div class="phone"><div class="screen"><div class="notch"></div><div id="app" aria-live="polite"></div><div class="toast" id="toast"></div></div></div>
+  <div>
+   <ol class="steps" id="steps">
+    <li><button data-go="home"><span class="n">1</span><span><h3>Парный набор</h3><p>Покупаете чай на двоих. Магазин отправляет вторую половину маме, другу или любимому человеку.</p></span></button></li>
+    <li><button data-go="time"><span class="n">2</span><span><h3>Удобное время для обоих</h3><p>Приложение само учитывает часовые пояса и не даст позвать в 6 утра.</p></span></button></li>
+    <li><button data-go="room"><span class="n">3</span><span><h3>Чайная комната</h3><p>Заливаете одновременно, общий таймер ведёт проливы, вы видите чашку друг друга и отмечаете вкусы.</p></span></button></li>
+    <li><button data-go="card"><span class="n">4</span><span><h3>Открытка и новый набор</h3><p>Встреча сохраняется в дневник. Понравилось — один тап, и новый парный набор едет к вам обоим.</p></span></button></li>
+   </ol>
+   <p style="color:var(--onsoft);font-size:14px;margin:14px 0 0">Это рабочий прототип: нажимайте кнопки в телефоне. «Мама» в нём — пример собеседника, она отвечает сама.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Почему идея сильная</h2>
+ <div class="grid3">
+  <div class="box"><span class="big2">×2</span><h3>Каждый покупатель приводит второго</h3><p>Вторая половина набора — это новый пользователь, который уже держит ваш чай в руках. Рост встроен в сам продукт.</p></div>
+  <div class="box"><span class="big2">Эмоция</span><h3>Продаётся не чай, а встреча</h3><p>Семьи в разных городах и странах, пары на расстоянии, друзья после переезда. Им нужен повод собраться, а не ещё одна пачка чая.</p></div>
+  <div class="box"><span class="big2">Ритуал</span><h3>Повод возвращаться</h3><p>Чаепитие раз в неделю превращается в привычку, а привычка — в подписку на парные наборы.</p></div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px">
+ <div class="box">
+  <h2>Как магазин зарабатывает</h2>
+  <table class="stack"><tbody>
+   <tr><td>Парный набор</td><td>Два одинаковых чая по 50 г в коробке из двух половинок, доставка на два адреса.</td></tr>
+   <tr><td>Подписка «Вдвоём»</td><td>Каждый месяц новый чай на двоих и готовое чаепитие с темами для разговора.</td></tr>
+   <tr><td>Повторный заказ</td><td>Кнопка «ещё раз этот чай на двоих» прямо на открытке после встречи.</td></tr>
+   <tr><td>Для компаний</td><td>Чаепитие для команды, которая работает в разных городах: набор каждому и общая комната.</td></tr>
+   <tr><td>Праздники</td><td>Новый год, 8 марта, дни рождения: подарок, который вручают вместе, а не просто отправляют.</td></tr>
+  </tbody></table>
+ </div>
+ <div class="box">
+  <h2>Как запустить</h2>
+  <ol class="plan">
+   <li>Сделать коробку из двух половинок с кодом на каждой: код соединяет двух людей в одну комнату.</li>
+   <li>Первая версия приложения: приглашение, общее время, синхронный таймер, вкусы, открытка. Звонок — в любом мессенджере, как люди привыкли.</li>
+   <li>Подобрать 5–6 чаёв для гунфу: у них много проливов, а значит, много поводов поговорить.</li>
+   <li>Запустить к праздникам: «Попейте чаю с мамой на Новый год, даже если вы далеко».</li>
+   <li>Смотреть на главную цифру: сколько вторых половин превратились в новых покупателей.</li>
+  </ol>
+  <p class="note">Похожие вещи по отдельности существуют: таймеры для заваривания, видеозвонки, подарочные наборы. Перед запуском стоит проверить, нет ли уже раскрученного сервиса именно с такой связкой.</p>
+ </div>
+</div></section>
+
+<script>
+{
+const TEA={name:'Тегуаньинь «Вдвоём»',temp:'95 °C',dose:'7 г на 100 мл',pours:[20,25,30,40,50,60]};
+const COL=['#e8d37c','#dcb24a','#d19a38','#c98b34','#d8b25a','#e7cf88'];
+const TASTES=['Цветы','Мёд','Сливки','Свежесть','Орехи','Фрукты','Сладость','Дымок'];
+const HER=[[0,3],[0,1],[1,2],[1,4],[5,6],[3,6]];
+const TALK=['Что сегодня было самым хорошим?','Какой чай вы пили в детстве?','Куда бы вы поехали вместе прямо сейчас?','Что вас недавно рассмешило?','Чему вы научились в этом году?','Когда увидимся по-настоящему?'];
+const SAYS=['Налила! Пахнет как в Сочи','Ох, вот это аромат','Этот пролив самый вкусный','Цвет как мёд','Не спеши, я ещё пью','Хорошо, что мы так сидим'];
+const app=document.getElementById('app'),toastEl=document.getElementById('toast');
+let screen='home',hour=19,timers=[],tick=null;
+const diary=[{d:'14 ноября',t:'Да Хун Пао',p:6,m:'дымок, мёд'},{d:'2 ноября',t:'Жасминовый',p:4,m:'цветы'}];
+let S=null;
+const clear=()=>{timers.forEach(clearTimeout);timers=[];clearInterval(tick);tick=null};
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('on'),2200)}
+function go(s){clear();screen=s;if(s==='room'&&(!S||S.done))S=newSession();if(s==='card'&&!S)S=demoSession();render();
+ document.querySelectorAll('#steps button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===s)));app.scrollTop=0}
+function newSession(){return{i:0,state:'ready',left:0,me:new Set(),her:new Set(),msgs:[{w:'her',t:'Я тут! Вода закипает'}],herState:'греет воду',start:Date.now(),fast:false,hugs:0,done:false,talked:0}}
+function demoSession(){const s=newSession();s.i=5;s.me=new Set([0,1,6]);s.her=new Set([0,1,3]);s.start=Date.now()-47*60000;s.talked=5;s.done=true;return s}
+
+function cup(fill,color,steam,hug){const h=58*fill,y=86-h;
+ return `<svg viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="100" rx="50" ry="9" fill="#e6e0d4"/>
+ <path d="M22 30h76l-8 58c-1 6-6 10-12 10H42c-6 0-11-4-12-10z" fill="#fff" stroke="#d8d0c2" stroke-width="2"/>
+ <clipPath id="c${color.slice(1)}${Math.round(fill*100)}"><path d="M24 32h72l-8 56c-1 5-5 8-10 8H42c-5 0-9-3-10-8z"/></clipPath>
+ <rect x="20" y="${y+10}" width="80" height="${h+4}" fill="${color}" clip-path="url(#c${color.slice(1)}${Math.round(fill*100)})"/>
+ ${steam?'<path d="M48 22c-6-6 6-10 0-18M60 24c-6-6 6-10 0-18M72 22c-6-6 6-10 0-18" fill="none" stroke="#c9bfae" stroke-width="3" stroke-linecap="round" opacity=".8"/>':''}
+ ${hug?'<path d="M60 70c-14-10-20-16-20-23a8 8 0 0 1 20-4 8 8 0 0 1 20 4c0 7-6 13-20 23z" fill="#f2994a" opacity=".95"/>':''}</svg>`}
+
+function render(){
+ if(screen==='home'){app.innerHTML=`
+  <p class="a-sub">Москва · вечер</p><h2 class="a-h">Добрый вечер!</h2>
+  <div class="a-card jade"><p class="a-sub">Ваш парный набор</p><b style="font-size:17px">${TEA.name}</b>
+   <div class="half"><div><b>Ваша половина</b>Открыта, 50 г</div><div><b>Половина мамы</b>Получена в Берлине 3 дня назад</div></div></div>
+  <button class="a-btn" data-go="time">Позвать маму на чай</button>
+  <div class="a-card"><b>Дневник встреч</b><div class="diary">${diary.map(e=>`<div>${e.d} · ${e.t}<small>${e.p} проливов · совпало: ${e.m}</small></div>`).join('')}</div></div>
+  <button class="a-btn ghost" data-act="order">Заказать новый набор на двоих</button>`}
+ if(screen==='time'){const her=hour-2,bad=her<9?'У мамы будет слишком рано':her>22?'У мамы будет слишком поздно':'';
+  app.innerHTML=`<button class="a-back" data-go="home">← Назад</button><h2 class="a-h">Когда пьём чай?</h2>
+  <div class="tz"><div><small>Вы · Москва</small><b>${hour}:00</b></div><div><small>Мама · Берлин</small><b>${her}:00</b></div></div>
+  <label class="a-sub" for="hr">Двигайте, чтобы выбрать время</label><input id="hr" type="range" min="8" max="24" value="${hour}">
+  <p class="warn">${bad}</p>
+  <div class="a-card"><b>Что будет</b><p class="a-sub">Маме придёт приглашение. За 10 минут до начала обоим напомним поставить воду греться.</p></div>
+  <button class="a-btn" data-act="invite" ${bad?'disabled':''}>Отправить приглашение</button><div id="ans"></div>`;
+  document.getElementById('hr').oninput=e=>{hour=+e.target.value;render()}}
+ if(screen==='room')room();
+ if(screen==='card'){const s=S,match=[...s.me].filter(x=>s.her.has(x)).map(x=>TASTES[x].toLowerCase());
+  const min=Math.max(1,Math.round((Date.now()-s.start)/60000));
+  app.innerHTML=`<h2 class="a-h">Чаепитие закончилось</h2>
+  <div class="post"><span class="a-sub" style="color:#c8dcd2">${new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</span>
+   <div class="big">Москва — Берлин<br>1 600 км между чашками</div>
+   <dl><dt>Чай</dt><dd>${TEA.name}</dd><dt>Проливов</dt><dd>${s.i+1}</dd><dt>Вместе</dt><dd>${min} мин</dd>
+   <dt>Совпало</dt><dd>${match.length?match.join(', '):'пока ничего — значит, есть о чём поспорить'}</dd><dt>Тем</dt><dd>${s.talked}</dd><dt>Объятий</dt><dd>${s.hugs}</dd></dl></div>
+  <button class="a-btn" data-act="reorder">Этот же чай снова на двоих</button>
+  <button class="a-btn ghost" data-act="save">Сохранить в дневник</button>`}
+}
+
+function room(){const s=S,n=TEA.pours.length,dur=TEA.pours[s.i],frac=s.state==='brew'?1-s.left/dur:(s.state==='poured'?1:0);
+ const col=COL[s.i],steam=s.state!=='ready';
+ const R=32,C=2*Math.PI*R,off=C*(1-frac);
+ const btn=s.state==='ready'?`<button class="a-btn" data-act="pour">Залить вместе</button>`:
+  s.state==='brew'?`<button class="a-btn" disabled>Заваривается…</button>`:
+  s.i<n-1?`<button class="a-btn" data-act="next">Следующий пролив</button>`:`<button class="a-btn" data-act="finish">Завершить чаепитие</button>`;
+ app.innerHTML=`<div class="a-row"><button class="a-back" data-go="home">← Выйти</button><span class="a-sub">Пролив ${s.i+1} из ${n}</span></div>
+ <div><b>${TEA.name}</b><p class="a-sub">${TEA.temp} · ${TEA.dose}</p></div>
+ <div class="cups"><div>${cup(frac,col,steam,false)}<b>Вы</b><small>${s.state==='ready'?'готовы':s.state==='brew'?'заваривает':'сливает в чашку'}</small></div>
+  <div>${cup(s.herFrac??frac,col,steam,s.hugShow)}<b>Мама</b><small>${s.herState}</small></div></div>
+ <div class="a-card timer"><svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="${R}" fill="none" stroke="#efe9de" stroke-width="8"/>
+  <circle cx="39" cy="39" r="${R}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 39 39)"/></svg>
+  <div><b>${s.state==='brew'?Math.ceil(s.left)+' с':s.state==='ready'?dur+' с':'Сливайте!'}</b><span class="a-sub">${s.state==='poured'?'Таймер у вас обоих закончился одновременно':'Общий таймер на двоих'}</span></div></div>
+ ${btn}
+ <div class="a-card"><span class="a-sub">Тема для разговора</span><div style="font-weight:800">${TALK[s.i]}</div></div>
+ <div class="a-card"><span class="a-sub">Какой вкус чувствуете? Оранжевая рамка — это мама</span>
+  <div class="chips">${TASTES.map((t,k)=>{const me=s.me.has(k),her=s.her.has(k);return `<button class="chip ${her?'her':''} ${me&&her?'match':''}" aria-pressed="${me}" data-taste="${k}">${t}</button>`}).join('')}</div></div>
+ <div class="msgs">${s.msgs.slice(-3).map(m=>`<div class="msg ${m.w==='me'?'me':''}">${m.t}</div>`).join('')}</div>
+ <div class="mini"><button data-act="hug">Обнять</button><button data-act="fast" aria-pressed="${s.fast}">Быстрее для показа</button></div>`}
+
+function startPour(){const s=S;s.state='brew';s.left=TEA.pours[s.i];s.herState='заливает…';s.herFrac=0;
+ later(()=>{s.herState='заваривает';s.herFrac=undefined;redraw()},900);
+ const her=HER[s.i];
+ later(()=>{s.her.add(her[0]);const m=s.me.has(her[0]);if(m)toast('Совпало: '+TASTES[her[0]].toLowerCase()+'!');redraw()},(s.fast?400:TEA.pours[s.i]*350));
+ later(()=>{s.her.add(her[1]);s.msgs.push({w:'her',t:SAYS[s.i]});redraw()},(s.fast?900:TEA.pours[s.i]*700));
+ let last=performance.now();tick=setInterval(()=>{const now=performance.now();s.left-=(now-last)/1000*(s.fast?6:1);last=now;
+  if(s.left<=0){clearInterval(tick);tick=null;s.left=0;s.state='poured';s.herState='сливает в чашку';s.talked=Math.max(s.talked,s.i+1);toast('Сливайте! У мамы тоже');}
+  redraw()},100)}
+function redraw(){if(screen==='room')room()}
+
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){go(b.dataset.go);return}
+ if(b.dataset.taste!==undefined){const k=+b.dataset.taste;S.me.has(k)?S.me.delete(k):S.me.add(k);if(S.me.has(k)&&S.her.has(k))toast('Совпало: '+TASTES[k].toLowerCase()+'!');redraw();return}
+ const a=b.dataset.act;
+ if(a==='order')toast('Добавлено: парный набор, 2 × 50 г');
+ if(a==='invite'){b.disabled=true;b.textContent='Отправлено';document.getElementById('ans').innerHTML='<div class="msg">Мама: Конечно! Уже ставлю чайник</div>';
+  later(()=>{const x=document.getElementById('ans');if(x)x.insertAdjacentHTML('beforeend','<button class="a-btn" data-go="room" style="margin-top:10px">Войти в чайную комнату</button>')},900)}
+ if(a==='pour')startPour();
+ if(a==='next'){S.i++;S.state='ready';S.herState='готова';redraw()}
+ if(a==='finish'){S.done=true;go('card')}
+ if(a==='hug'){S.hugs++;S.hugShow=true;S.msgs.push({w:'me',t:'Обнимаю'});redraw();later(()=>{S.hugShow=false;S.msgs.push({w:'her',t:'И я тебя!'});redraw()},1400)}
+ if(a==='fast'){S.fast=!S.fast;redraw()}
+ if(a==='reorder')toast('Готово: этот чай едет к вам обоим');
+ if(a==='save'){const s=S,m=[...s.me].filter(x=>s.her.has(x)).map(x=>TASTES[x].toLowerCase());
+  diary.unshift({d:new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'}),t:'Тегуаньинь',p:s.i+1,m:m.join(', ')||'—'});S=null;go('home');toast('Сохранено в дневник')}
+});
+document.getElementById('steps').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b)go(b.dataset.go)});
+go('home');
+window.__go=go;
+}
+</script>
+</body>
+</html>
